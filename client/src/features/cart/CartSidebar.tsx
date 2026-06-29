@@ -45,32 +45,36 @@ const CartItemRow = memo(function CartItemRow({
 
   return (
     <li className="cart-item">
-      <img src={getPrimaryImage(item.product.images)} alt="" onError={handleImageError} />
+      <div className="cart-item__media">
+        <img src={getPrimaryImage(item.product.images)} alt="" onError={handleImageError} />
+      </div>
       <div className="cart-item__content">
-        <div>
+        <div className="cart-item__details">
           <h3>{item.product.name}</h3>
           <Price value={item.product.price} />
         </div>
         <div className="cart-item__controls">
-          <Button
-            type="button"
-            variant="secondary"
-            aria-label={`Decrease ${item.product.name} quantity`}
-            disabled={isUpdating || item.quantity <= 1}
-            onClick={handleDecrement}
-          >
-            <Minus size={16} aria-hidden="true" />
-          </Button>
-          <span>{item.quantity}</span>
-          <Button
-            type="button"
-            variant="secondary"
-            aria-label={`Increase ${item.product.name} quantity`}
-            disabled={isUpdating || item.quantity >= item.product.stock}
-            onClick={handleIncrement}
-          >
-            <Plus size={16} aria-hidden="true" />
-          </Button>
+          <div className="cart-item__quantity" aria-label={`${item.product.name} quantity controls`}>
+            <Button
+              type="button"
+              variant="secondary"
+              aria-label={`Decrease ${item.product.name} quantity`}
+              disabled={isUpdating || item.quantity <= 1}
+              onClick={handleDecrement}
+            >
+              <Minus size={16} aria-hidden="true" />
+            </Button>
+            <span>{item.quantity}</span>
+            <Button
+              type="button"
+              variant="secondary"
+              aria-label={`Increase ${item.product.name} quantity`}
+              disabled={isUpdating || item.quantity >= item.product.stock}
+              onClick={handleIncrement}
+            >
+              <Plus size={16} aria-hidden="true" />
+            </Button>
+          </div>
           <Button
             type="button"
             variant="ghost"
