@@ -135,4 +135,4 @@ npm run test
 - Authentication is out of scope; cart identity is anonymous through `X-Cart-Id`.
 - MongoDB Atlas is used for review convenience.
 - Placeholder image URLs are acceptable per the assignment.
-- Prices are displayed in USD for demo consistency.
+- Prices are displayed in INR for demo consistency.

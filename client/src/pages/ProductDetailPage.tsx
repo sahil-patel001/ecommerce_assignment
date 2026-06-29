@@ -47,7 +47,8 @@ export function ProductDetailPage() {
 
     dispatch(addCartItem({ productId: product.id, quantity }))
       .unwrap()
-      .then(() => dispatch(openCart()));
+      .then(() => dispatch(openCart()))
+      .catch(() => dispatch(openCart()));
   }, [dispatch, product, quantity]);
 
   if (isLoading) {

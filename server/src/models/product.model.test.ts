@@ -16,4 +16,20 @@ describe('Product model', () => {
 
     expect(error?.errors.images?.message).toContain('at least one image');
   });
+
+  it('requires stock to be an integer', () => {
+    const product = new Product({
+      name: 'Canvas Weekender',
+      slug: 'canvas-weekender',
+      description: 'Durable weekender bag with multiple compartments.',
+      price: 129,
+      images: ['https://example.com/bag.jpg'],
+      stock: 2.5,
+      isActive: true
+    });
+
+    const error = product.validateSync();
+
+    expect(error?.errors.stock?.message).toContain('Stock must be an integer');
+  });
 });

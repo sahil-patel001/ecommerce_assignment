@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { getPrimaryImage } from '../utils/formatters';
 
 type ProductImageGalleryProps = {
@@ -40,6 +40,10 @@ export function ProductImageGallery({ images, productName }: ProductImageGallery
   const safeImages = useMemo(() => (images.length > 0 ? images : ['/placeholder-product.svg']), [images]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const selectedImage = safeImages[selectedIndex] ?? getPrimaryImage(safeImages);
+
+  useEffect(() => {
+    setSelectedIndex(0);
+  }, [safeImages, productName]);
 
   const handleSelect = useCallback((index: number) => {
     setSelectedIndex(index);

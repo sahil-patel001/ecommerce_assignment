@@ -24,6 +24,7 @@ export async function getCart(cartId: string) {
 }
 
 export async function addItemToCart(cartId: string, productId: string, quantity: number) {
+  const productObjectId = new Types.ObjectId(productId);
   const product = await Product.findOne({ _id: productId, isActive: true });
 
   if (!product) {
@@ -34,30 +35,48 @@ export async function addItemToCart(cartId: string, productId: string, quantity:
     throw new AppError('Requested quantity exceeds available stock', 400);
   }
 
-  const cart = await Cart.findOneAndUpdate(
-    { cartId },
-    { $setOnInsert: { cartId } },
-    { upsert: true, new: true }
+  await ensureCart(cartId);
+
+  const incrementResult = await Cart.updateOne(
+    {
+      cartId,
+      items: {
+        $elemMatch: {
+          productId: productObjectId,
+          quantity: { $lte: product.stock - quantity }
+        }
+      }
+    },
+    { $inc: { 'items.$.quantity': quantity } }
   );
 
-  const existingItem = cart.items.find((item) => item.productId.toString() === productId);
-  const nextQuantity = (existingItem?.quantity ?? 0) + quantity;
+  if (incrementResult.modifiedCount > 0) {
+    return getCart(cartId);
+  }
 
-  if (nextQuantity > product.stock) {
+  const existingItem = await Cart.exists({
+    cartId,
+    items: { $elemMatch: { productId: productObjectId } }
+  });
+
+  if (existingItem) {
     throw new AppError('Requested quantity exceeds available stock', 400);
   }
 
-  if (existingItem) {
-    existingItem.quantity = nextQuantity;
-  } else {
-    cart.items.push({ productId: new Types.ObjectId(productId), quantity });
+  const pushResult = await Cart.updateOne(
+    { cartId, 'items.productId': { $ne: productObjectId } },
+    { $push: { items: { productId: productObjectId, quantity } } }
+  );
+
+  if (pushResult.modifiedCount === 0) {
+    return addItemToCart(cartId, productId, quantity);
   }
 
-  await cart.save();
   return getCart(cartId);
 }
 
 export async function updateCartItem(cartId: string, productId: string, quantity: number) {
+  const productObjectId = new Types.ObjectId(productId);
   const product = await Product.findOne({ _id: productId, isActive: true });
 
   if (!product) {
@@ -68,27 +87,41 @@ export async function updateCartItem(cartId: string, productId: string, quantity
     throw new AppError('Requested quantity exceeds available stock', 400);
   }
 
-  const cart = await Cart.findOne({ cartId });
+  const updateResult = await Cart.updateOne(
+    { cartId, items: { $elemMatch: { productId: productObjectId } } },
+    { $set: { 'items.$.quantity': quantity } }
+  );
 
-  if (!cart) {
+  if (updateResult.matchedCount > 0) {
+    return getCart(cartId);
+  }
+
+  const cartExists = await Cart.exists({ cartId });
+
+  if (!cartExists) {
     throw new AppError('Cart not found', 404);
   }
 
-  const item = cart.items.find((cartItem) => cartItem.productId.toString() === productId);
-
-  if (!item) {
-    throw new AppError('Cart item not found', 404);
-  }
-
-  item.quantity = quantity;
-  await cart.save();
-
-  return getCart(cartId);
+  throw new AppError('Cart item not found', 404);
 }
 
 export async function removeCartItem(cartId: string, productId: string) {
-  await Cart.updateOne({ cartId }, { $pull: { items: { productId } } });
+  await Cart.updateOne({ cartId }, { $pull: { items: { productId: new Types.ObjectId(productId) } } });
   return getCart(cartId);
+}
+
+async function ensureCart(cartId: string) {
+  try {
+    await Cart.updateOne({ cartId }, { $setOnInsert: { cartId, items: [] } }, { upsert: true });
+  } catch (error) {
+    if (!isDuplicateKeyError(error)) {
+      throw error;
+    }
+  }
+}
+
+function isDuplicateKeyError(error: unknown) {
+  return typeof error === 'object' && error !== null && 'code' in error && error.code === 11000;
 }
 
 function formatCart(cartId: string, items: PopulatedCartItem[] = []) {

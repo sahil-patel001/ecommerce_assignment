@@ -47,7 +47,11 @@ const productSchema = new Schema<ProductDocument>(
     stock: {
       type: Number,
       required: true,
-      min: 0
+      min: 0,
+      validate: {
+        validator: Number.isInteger,
+        message: 'Stock must be an integer'
+      }
     },
     category: {
       type: String,

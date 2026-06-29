@@ -19,7 +19,8 @@ export function ProductListPage() {
     (productId: string) => {
       dispatch(addCartItem({ productId, quantity: 1 }))
         .unwrap()
-        .then(() => dispatch(openCart()));
+        .then(() => dispatch(openCart()))
+        .catch(() => dispatch(openCart()));
     },
     [dispatch]
   );
