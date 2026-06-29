@@ -5,5 +5,6 @@ coverage/
 .env.local
 .DS_Store
 npm-debug.log*
+*.tsbuildinfo
 client/.vite/
 server/.env
