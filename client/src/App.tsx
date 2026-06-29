@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react';
+import { ShoppingCart } from 'lucide-react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { CartSidebar } from './features/cart/CartSidebar';
 import {
@@ -55,7 +56,9 @@ export function App() {
           Cart Studio
         </Link>
         <button type="button" className="cart-button" onClick={() => dispatch(openCart())}>
-          Cart <span>{cartCount}</span>
+          <ShoppingCart size={18} aria-hidden="true" />
+          Cart
+          <span>{cartCount}</span>
         </button>
       </header>
       <Routes>

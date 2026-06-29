@@ -83,6 +83,10 @@ input {
 }
 
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 0 16px;
 }
 
@@ -314,6 +318,7 @@ input {
 
 .quantity-control .button {
   min-height: 40px;
+  padding: 0;
   border: 0;
   border-radius: 0;
 }
@@ -321,6 +326,15 @@ input {
 .quantity-control span {
   text-align: center;
   font-weight: 800;
+}
+
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  border: 0;
+  background: rgb(15 23 42 / 36%);
+  cursor: pointer;
 }
 
 .cart-drawer {
@@ -345,6 +359,9 @@ input {
 }
 
 .cart-drawer__header p {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
   color: #9a4f24;
   font-size: 12px;

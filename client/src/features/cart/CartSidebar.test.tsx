@@ -57,7 +57,7 @@ describe('CartSidebar', () => {
       />
     );
 
-    expect(screen.getByText('$303.00')).toBeInTheDocument();
+    expect(screen.getByText('₹303.00')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Increase Canvas Weekender quantity' }));
     await userEvent.click(screen.getByRole('button', { name: 'Decrease Canvas Weekender quantity' }));
@@ -66,5 +66,25 @@ describe('CartSidebar', () => {
     expect(onIncrement).toHaveBeenCalledWith('p1', 3);
     expect(onDecrement).toHaveBeenCalledWith('p1', 1);
     expect(onRemove).toHaveBeenCalledWith('p2');
+  });
+
+  it('closes when the backdrop outside the drawer is clicked', async () => {
+    const onClose = vi.fn();
+
+    render(
+      <CartSidebar
+        cart={cart}
+        isOpen
+        isUpdating={false}
+        onClose={onClose}
+        onIncrement={vi.fn()}
+        onDecrement={vi.fn()}
+        onRemove={vi.fn()}
+      />
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Close cart drawer' }));
+
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
