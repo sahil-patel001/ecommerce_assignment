@@ -589,10 +589,9 @@ h3,
 }
 
 .cart-drawer__items {
-  display: grid;
+  display: block;
   flex: 1;
-  gap: 10px;
-  margin: 20px 0;
+  margin: 16px 0;
   padding: 0;
   overflow: auto;
   list-style: none;
@@ -609,6 +608,10 @@ h3,
   border-radius: 8px;
   background: rgb(255 250 241 / 76%);
   box-shadow: 0 8px 18px rgb(55 39 23 / 7%);
+}
+
+.cart-item + .cart-item {
+  margin-top: 7px;
 }
 
 .cart-item__media {
