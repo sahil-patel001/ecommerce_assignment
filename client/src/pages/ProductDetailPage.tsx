@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { ArrowLeft, ShieldCheck, Truck } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { ErrorState } from '../components/ErrorState';
@@ -64,6 +65,7 @@ export function ProductDetailPage() {
   return (
     <main className="page-shell product-detail">
       <Link to="/" className="back-link">
+        <ArrowLeft size={18} aria-hidden="true" />
         Back to products
       </Link>
       <ProductImageGallery images={product.images} productName={product.name} />
@@ -72,6 +74,16 @@ export function ProductDetailPage() {
         <h1>{product.name}</h1>
         <Price value={product.price} className="product-detail__price" />
         <p>{product.description}</p>
+        <div className="detail-promises" aria-label="Purchase highlights">
+          <span>
+            <Truck size={18} aria-hidden="true" />
+            Fast dispatch
+          </span>
+          <span>
+            <ShieldCheck size={18} aria-hidden="true" />
+            Quality checked
+          </span>
+        </div>
         <div className="stock-row">
           <span className={product.stock > 0 ? 'stock-row__available' : 'stock-row__empty'}>
             {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}

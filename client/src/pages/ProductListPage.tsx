@@ -35,11 +35,16 @@ export function ProductListPage() {
   return (
     <main className="page-shell">
       <section className="hero">
-        <div>
-          <p>Practical MERN assignment</p>
-          <h1>Shopping Cart</h1>
+        <div className="hero__content">
+          <p className="eyebrow">MERN practical assignment</p>
+          <h1>Carry goods with a cleaner cart flow.</h1>
+          <div className="hero__meta" aria-label="Store highlights">
+            <span>{items.length} products</span>
+            <span>Redux cart</span>
+            <span>Mongo backed</span>
+          </div>
         </div>
-        <p>
+        <p className="hero__copy">
           Browse products, inspect detailed galleries, and manage cart quantities through a typed
           Redux and Express workflow.
         </p>
