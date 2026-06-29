@@ -83,7 +83,6 @@ const CartItemRow = memo(function CartItemRow({
             onClick={handleRemove}
           >
             <Trash2 size={16} aria-hidden="true" />
-            Remove
           </Button>
         </div>
       </div>
