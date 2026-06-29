@@ -25,7 +25,7 @@ export function ProductListPage() {
   );
 
   if (isLoading) {
-    return <LoadingState label="Loading products" />;
+    return <LoadingState label="Loading products" variant="products" />;
   }
 
   if (error) {

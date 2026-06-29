@@ -1,6 +1,7 @@
 import { memo, useCallback } from 'react';
 import { Minus, Plus, ShoppingCart, Trash2, X } from 'lucide-react';
 import { Button } from '../../components/Button';
+import { CartSkeleton } from '../../components/LoadingState';
 import { Price } from '../../components/Price';
 import type { Cart, CartItem } from '../../types';
 import { formatCurrency, getPrimaryImage } from '../../utils/formatters';
@@ -8,6 +9,7 @@ import { formatCurrency, getPrimaryImage } from '../../utils/formatters';
 type CartSidebarProps = {
   cart: Cart | null;
   isOpen: boolean;
+  isLoading?: boolean;
   isUpdating: boolean;
   error?: string | null;
   onClose: () => void;
@@ -93,6 +95,7 @@ const CartItemRow = memo(function CartItemRow({
 export function CartSidebar({
   cart,
   isOpen,
+  isLoading = false,
   isUpdating,
   error,
   onClose,
@@ -133,7 +136,9 @@ export function CartSidebar({
 
         {error ? <div className="cart-drawer__error">{error}</div> : null}
 
-        {items.length === 0 ? (
+        {isLoading ? (
+          <CartSkeleton />
+        ) : items.length === 0 ? (
           <div className="cart-drawer__empty">Your cart is empty.</div>
         ) : (
           <ul className="cart-drawer__items">

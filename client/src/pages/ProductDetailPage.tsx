@@ -51,7 +51,7 @@ export function ProductDetailPage() {
   }, [dispatch, product, quantity]);
 
   if (isLoading) {
-    return <LoadingState label="Loading product details" />;
+    return <LoadingState label="Loading product details" variant="product-detail" />;
   }
 
   if (error) {

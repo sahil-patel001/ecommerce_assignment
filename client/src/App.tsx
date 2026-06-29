@@ -16,7 +16,7 @@ import { ProductListPage } from './pages/ProductListPage';
 
 export function App() {
   const dispatch = useAppDispatch();
-  const { cart, isOpen, isUpdating, error } = useAppSelector((state) => state.cart);
+  const { cart, isOpen, isLoading, isUpdating, error } = useAppSelector((state) => state.cart);
   const cartCount = useAppSelector(selectCartCount);
 
   useEffect(() => {
@@ -68,6 +68,7 @@ export function App() {
       <CartSidebar
         cart={cart}
         isOpen={isOpen}
+        isLoading={isLoading}
         isUpdating={isUpdating}
         error={error}
         onClose={() => dispatch(closeCart())}
